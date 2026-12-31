@@ -29,6 +29,18 @@ h1 { font-size: clamp(2.25rem, 5vw, 4rem) }
 p { font-size: 1.15rem; line-height: 1.6; color: #e4d6cc; max-width: 44ch }
 section { margin-top: 2rem; border-top: 1px solid #ffffff30; padding-top: 2rem }
 section p { color: #ffb459; font: bold .8rem monospace; text-transform: uppercase; letter-spacing: .1em; margin: 0 0 .75rem }
+.nds-logo {
+  width: min(100%, 340px);
+  height: auto;
+  display: block;
+  margin: .25rem 0 0;
+  filter: drop-shadow(0 12px 28px rgba(0, 0, 0, .55));
+  transition: transform .2s ease, filter .2s ease;
+}
+.nds-logo:hover { transform: translateY(-2px) scale(1.015); filter: drop-shadow(0 16px 32px rgba(255, 180, 89, .22)) }
+.nds-link { display: flex; width: fit-content; background: transparent; padding: 0; margin: 0; border-radius: .5rem }
+.nds-link:hover, .nds-link:focus-visible { background: transparent }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0 }
 h2 { font-size: clamp(2rem, 4vw, 3.3rem); text-wrap: balance }
 a { display: inline-flex; gap: 1rem; margin-top: 1.6rem; background: #ffb459; color: #1c100a; text-decoration: none; font-weight: 800; border-radius: .65rem; padding: .95rem 1.4rem }
 .workshop { display: flex; width: fit-content; background: transparent; color: #ffbf71; padding: .6rem 0; margin-top: .8rem; text-decoration: underline; text-underline-offset: .25em }
@@ -41,6 +53,8 @@ a:hover, a:focus-visible { background: #ffd391 }
 @media (max-width: 740px) {
   main { grid-template-columns: 1fr; gap: 2rem; text-align: center; width: min(90%, 460px); padding-top: .5rem }
   img { width: min(80%, 310px); margin: auto }
+  .nds-logo { width: min(90%, 300px); margin: .25rem auto 0 }
+  .nds-link { margin-inline: auto }
   p { font-size: 1rem }
 }
 </style>
@@ -53,7 +67,10 @@ a:hover, a:focus-visible { background: #ffd391 }
     <p>We’re two friends who own and run DogShit Games. Our whole friend group pitches in with tons of help and some of the wildest ideas that make it into our games.</p>
     <section>
       <p>Our most popular game so far</p>
-      <h2>Natural Disaster Simulator</h2>
+      <h2 class="sr-only">Natural Disaster Simulator</h2>
+      <a class="nds-link" href="https://store.steampowered.com/app/5947770/Natural_Disaster_Simulator/?beta=1">
+        <img class="nds-logo" src="natural-disaster-simulator-logo.png" alt="Natural Disaster Simulator">
+      </a>
       <a href="https://store.steampowered.com/app/5947770/Natural_Disaster_Simulator/?beta=1">View on Steam <span aria-hidden="true">↗</span></a>
     </section>
     <a class="workshop" href="https://steamcommunity.com/profiles/76561197993890407/myworkshopfiles/">Snakedoc’s Workshop Items <span aria-hidden="true">↗</span></a>
